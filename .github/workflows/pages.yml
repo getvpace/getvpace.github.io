@@ -26,6 +26,7 @@ jobs:
         run: |
           gh api repos/SEVEN-XIAOEN/VPace-Releases/releases/latest > latest.json
           gh api repos/SEVEN-XIAOEN/VPace-Releases/releases > releases.json
+          gh release download --repo SEVEN-XIAOEN/VPace-Releases --pattern "latest.json" -O release-manifest.json --clobber
           node render.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
