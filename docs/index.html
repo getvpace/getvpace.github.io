@@ -45,7 +45,7 @@
         <div class="vp-brand" id="vpHomeBrand">
           <img src="logo.svg" alt="" width="24" height="24">
           <b>VPace</b>
-          <button type="button" class="vp-zoom" id="vpZoom" title="外观与缩放">100%</button>
+          <button type="button" class="vp-zoom" id="vpZoom" title="外观与窗口">100%</button>
         </div>
         <div class="vp-pageTitle" id="vpPageTitle" hidden>设置</div>
       </div>
@@ -153,6 +153,12 @@
           </div>
         </div>
 
+        <div class="vp-card vp-listCard">
+          <div class="vp-row">
+            <span class="vp-rowLabel">自动连接播放器</span>
+            <button type="button" class="vp-toggle" data-opt="autoConnect" role="switch" aria-checked="true" aria-label="自动连接播放器"></button>
+          </div>
+        </div>
         <div class="vp-card vp-listCard" id="vpPlayerList">
           <button type="button" class="vp-row vp-navRow" data-player="0">
             <span class="vp-rowLabel">哔哩哔哩客户端</span>
@@ -302,54 +308,67 @@
           <p class="vp-note">真实客户端支持 50% – 250% 无级缩放，并支持 Ctrl + / − 实时微调。</p>
         </div>
         <div class="vp-card">
-          <div class="vp-secRow"><span class="vp-secTitle">倍速步进</span><b class="accent" id="vpStepVal">0.25×</b></div>
-          <div class="vp-seg" id="vpStepSeg">
-            <button type="button" data-step="0.1" aria-pressed="false">0.1×</button>
-            <button type="button" data-step="0.25" aria-pressed="true">0.25×</button>
-            <button type="button" data-step="0.5" aria-pressed="false">0.5×</button>
-          </div>
           <div class="vp-secRow" style="margin-top:12px"><span class="vp-secTitle">不透明度</span><b id="vpAlphaVal">100%</b></div>
           <input type="range" class="vp-range" id="vpAlphaRange" min="70" max="100" step="5" value="100" aria-label="窗口不透明度">
         </div>
-      </div>
-
-      <!-- Page 7: Settings Hub -->
-      <div class="vp-view" data-view="settings" hidden>
         <div class="vp-card vp-listCard">
-          <button type="button" class="vp-row vp-navRow" data-go="appearance">
-            <span class="vp-rowLabel">外观与缩放</span>
-            <span class="vp-rowRight"><span class="vp-detail" id="vpSetZoom">100%</span><i class="vp-arrow">›</i></span>
-          </button>
-          <button type="button" class="vp-row vp-navRow" data-go="connection">
-            <span class="vp-rowLabel">播放器与连接</span>
-            <span class="vp-rowRight"><span class="vp-detail" id="vpSetPlayer">哔哩哔哩</span><i class="vp-arrow">›</i></span>
-          </button>
-          <button type="button" class="vp-row vp-navRow" data-go="presets">
-            <span class="vp-rowLabel">预设倍速</span>
-            <span class="vp-rowRight"><span class="vp-detail">快切 3×</span><i class="vp-arrow">›</i></span>
-          </button>
-          <button type="button" class="vp-row vp-navRow" data-go="keys">
-            <span class="vp-rowLabel">快捷键</span>
-            <span class="vp-rowRight"><span class="vp-detail">Ctrl+Alt</span><i class="vp-arrow">›</i></span>
-          </button>
-        </div>
-        <div class="vp-card vp-listCard">
-          <div class="vp-row">
-            <span class="vp-rowLabel">自动连接播放器</span>
-            <button type="button" class="vp-toggle" data-opt="autoConnect" role="switch" aria-checked="true" aria-label="自动连接播放器"></button>
-          </div>
           <div class="vp-row">
             <span class="vp-rowLabel">关闭时收起到托盘</span>
             <button type="button" class="vp-toggle" data-opt="trayClose" role="switch" aria-checked="true" aria-label="关闭时收起到托盘"></button>
           </div>
           <div class="vp-row">
-            <span class="vp-rowLabel">胶囊自动收起与贴边</span>
-            <button type="button" class="vp-toggle" data-opt="capsuleHide" role="switch" aria-checked="true" aria-label="胶囊自动收起与贴边"></button>
+            <span class="vp-rowLabel">胶囊自动收起</span>
+            <button type="button" class="vp-toggle" data-opt="capsuleHide" role="switch" aria-checked="true" aria-label="胶囊自动收起"></button>
           </div>
           <div class="vp-row">
-            <span class="vp-rowLabel">网页内快捷键 [ ] R</span>
-            <button type="button" class="vp-toggle" data-opt="pageKeys" role="switch" aria-checked="true" aria-label="网页内快捷键"></button>
+            <span class="vp-rowLabel">胶囊贴边吸附</span>
+            <button type="button" class="vp-toggle" data-opt="snap" role="switch" aria-checked="true" aria-label="胶囊贴边吸附"></button>
           </div>
+        </div>
+      </div>
+
+      <!-- Page 7: Settings Hub -->
+      <div class="vp-view" data-view="settings" hidden>
+        <div class="vp-groupTitle">连接与引导</div>
+        <div class="vp-card vp-listCard">
+          <button type="button" class="vp-row vp-navRow" data-go="connection">
+            <span class="vp-rowLabel">播放器与连接</span>
+            <span class="vp-rowRight"><span class="vp-detail" id="vpSetPlayer">哔哩哔哩</span><i class="vp-arrow">›</i></span>
+          </button>
+          <button type="button" class="vp-row vp-navRow" data-go="browser">
+            <span class="vp-rowLabel">浏览器扩展</span>
+            <span class="vp-rowRight"><span class="vp-detail">安装向导 · 网页控制</span><i class="vp-arrow">›</i></span>
+          </button>
+          <button type="button" class="vp-row vp-navRow" data-go="welcome">
+            <span class="vp-rowLabel">快速设置</span>
+            <span class="vp-rowRight"><span class="vp-detail">检测播放器</span><i class="vp-arrow">›</i></span>
+          </button>
+        </div>
+        <div class="vp-groupTitle">播放与界面</div>
+        <div class="vp-card vp-listCard">
+          <button type="button" class="vp-row vp-navRow" data-go="presets">
+            <span class="vp-rowLabel">倍速与步进</span>
+            <span class="vp-rowRight"><span class="vp-detail">预设 · 快速切换</span><i class="vp-arrow">›</i></span>
+          </button>
+          <button type="button" class="vp-row vp-navRow" data-go="keys">
+            <span class="vp-rowLabel">快捷键</span>
+            <span class="vp-rowRight"><span class="vp-detail">全局快捷键</span><i class="vp-arrow">›</i></span>
+          </button>
+          <button type="button" class="vp-row vp-navRow" data-go="appearance">
+            <span class="vp-rowLabel">外观与窗口</span>
+            <span class="vp-rowRight"><span class="vp-detail" id="vpSetZoom">100%</span><i class="vp-arrow">›</i></span>
+          </button>
+        </div>
+        <div class="vp-groupTitle">应用与支持</div>
+        <div class="vp-card vp-listCard">
+          <button type="button" class="vp-row vp-navRow" data-go="updates">
+            <span class="vp-rowLabel">软件更新</span>
+            <span class="vp-rowRight"><span class="vp-detail">查看正式版</span><i class="vp-arrow">›</i></span>
+          </button>
+          <button type="button" class="vp-row vp-navRow" data-go="about">
+            <span class="vp-rowLabel">关于 VPace</span>
+            <span class="vp-rowRight"><span class="vp-detail">官网 · 反馈 · 分享</span><i class="vp-arrow">›</i></span>
+          </button>
         </div>
         <div class="vp-setFoot">
           <span>VPace · Windows x64</span>
@@ -372,6 +391,58 @@
             <button type="button" data-rate="2.5">2.5×</button>
             <button type="button" data-rate="3">3×</button>
           </div>
+        </div>
+        <div class="vp-card">
+          <div class="vp-secRow"><span class="vp-secTitle">倍速步进</span><b class="accent" id="vpStepVal">0.25×</b></div>
+          <div class="vp-seg" id="vpStepSeg">
+            <button type="button" data-step="0.1" aria-pressed="false">0.1×</button>
+            <button type="button" data-step="0.25" aria-pressed="true">0.25×</button>
+            <button type="button" data-step="0.5" aria-pressed="false">0.5×</button>
+          </div>
+        </div>
+      </div>
+      <div class="vp-view" data-view="browser" hidden>
+        <div class="vp-card vp-listCard">
+          <div class="vp-row">
+            <span class="vp-rowLabel">网页内倍速提示</span>
+            <button type="button" class="vp-toggle" data-opt="osd" role="switch" aria-checked="true" aria-label="网页内倍速提示"></button>
+          </div>
+          <div class="vp-row">
+            <span class="vp-rowLabel">网页内快捷键 [ ] R</span>
+            <button type="button" class="vp-toggle" data-opt="pageKeys" role="switch" aria-checked="true" aria-label="网页内快捷键 [ ] R"></button>
+          </div>
+        </div>
+        <div class="vp-card">
+          <div class="vp-secTitle">浏览器扩展安装指南</div>
+          <div class="vp-btnRow">
+            <a class="vp-cmd" data-guide="0" href="#guide">Edge</a>
+            <a class="vp-cmd" data-guide="1" href="#guide">Chrome</a>
+          </div>
+        </div>
+      </div>
+      <div class="vp-view" data-view="welcome" hidden>
+        <div class="vp-card">
+          <div class="vp-secTitle">选择常用播放器</div>
+          <p class="vp-note">桌面版可以自动检测播放器。在这里选择播放器可查看对应的安装教程。</p>
+        </div>
+        <div class="vp-card vp-listCard">
+          <a class="vp-row" data-guide="2" href="#guide">哔哩哔哩客户端 ›</a>
+          <a class="vp-row" data-guide="3" href="#guide">PotPlayer / mpv ›</a>
+          <button type="button" class="vp-row" data-go="browser">浏览器扩展 ›</button>
+        </div>
+      </div>
+      <div class="vp-view" data-view="updates" hidden>
+        <div class="vp-card">
+          <div class="vp-secTitle" id="vpVersion"></div>
+          <p class="vp-note">在桌面版的「设置 → 软件更新」中检查并安装新版本。</p>
+          <a class="vp-row" href="#changes">查看更新日志 ›</a>
+        </div>
+      </div>
+      <div class="vp-view" data-view="about" hidden>
+        <div class="vp-card vp-listCard">
+          <a class="vp-row" href="#get">官网与下载 ›</a>
+          <a class="vp-row" href="https://github.com/SEVEN-XIAOEN/VPace-Releases/issues/new">意见反馈 ↗</a>
+          <button type="button" class="vp-row" id="vpShare">复制分享链接</button>
         </div>
       </div>
     </div>
@@ -437,7 +508,7 @@
     <div class="guideText">
       <h3>Microsoft Edge 扩展加载（30 秒搞定）</h3>
       <ol>
-        <li>在 VPace 点击「设置 → 浏览器扩展向导 → <b>Edge</b>」，点击「打开扩展管理页」（或在 Edge 地址栏输入 <code>edge://extensions/</code>）。</li>
+        <li>在 VPace 点击「设置 → 浏览器扩展 → <b>Edge</b>」，点击「打开扩展管理页」（或在 Edge 地址栏输入 <code>edge://extensions/</code>）。</li>
         <li>打开 Edge 页面<b>左下角</b>的<b>「开发人员模式」</b>开关。</li>
         <li>在 VPace 点击<b>「打开扩展文件夹」</b>，把弹出的 <code>BrowserExtension</code> 文件夹<b>直接拖进 Edge 窗口</b>（或点右上角「加载解压缩的扩展」选中该文件夹）。</li>
       </ol>
@@ -468,7 +539,7 @@
     <div class="guideText">
       <h3>Google Chrome 扩展加载（30 秒搞定）</h3>
       <ol>
-        <li>在 VPace 点击「设置 → 浏览器扩展向导 → <b>Chrome</b>」，点击「打开扩展管理页」（或在 Chrome 地址栏输入 <code>chrome://extensions/</code>）。</li>
+        <li>在 VPace 点击「设置 → 浏览器扩展 → <b>Chrome</b>」，点击「打开扩展管理页」（或在 Chrome 地址栏输入 <code>chrome://extensions/</code>）。</li>
         <li>打开 Chrome 页面<b>右上角</b>的<b>「开发者模式」</b>开关。</li>
         <li>在 VPace 点击<b>「打开扩展文件夹」</b>，把弹出的 <code>BrowserExtension</code> 文件夹<b>直接拖进 Chrome 窗口</b>（或点左上角「加载已解压的扩展程序」选中该文件夹）。</li>
       </ol>

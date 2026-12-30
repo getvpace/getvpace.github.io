@@ -45,9 +45,13 @@ const pageTitles = {
   smart: "智能调速",
   stats: "学习统计",
   keys: "快捷键",
-  appearance: "外观与缩放",
+  appearance: "外观与窗口",
   settings: "设置",
-  presets: "预设倍速"
+  presets: "倍速与步进",
+  browser: "浏览器扩展",
+  welcome: "快速设置",
+  about: "关于 VPace",
+  updates: "软件更新"
 };
 
 let srcIdx = 0;
@@ -78,6 +82,8 @@ const opts = {
   autoConnect: true,
   trayClose: true,
   capsuleHide: true,
+  osd: true,
+  snap: true,
   pageKeys: true
 };
 
@@ -606,3 +612,17 @@ $("#copySha").onclick = async () => {
 function privacy() { if (location.hash === "#privacy") $("#privacy").open = true; }
 window.addEventListener("hashchange", privacy);
 privacy();
+
+
+$("#vpVersion").textContent = "VPace · " + $("#version").textContent;
+$$("[data-guide]").forEach(link => {
+  link.onclick = () => selectMode(Number(link.dataset.guide));
+});
+$("#vpShare").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText("https://getvpace.github.io/");
+    showToast("已复制 VPace 官网链接");
+  } catch {
+    showToast("请复制地址栏中的官网链接");
+  }
+};
