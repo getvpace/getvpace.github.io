@@ -35,71 +35,348 @@
 </div>
 </div>
 
-<div class="stage" aria-label="VPace 在线交互体验">
-  <div class="stageHint" id="stageHint">✨ 可直接点击体验：调倍速、切深色、收起成胶囊</div>
-
-  <div class="vpanel" id="vpanel" data-theme="light">
+<div class="stage" aria-label="VPace 模拟界面">
+  <div class="vpanel" id="vpanel" data-theme="light" data-page="home">
     <div class="vp-top">
-      <div class="vp-brand">
-        <img src="logo.svg" alt="" width="24" height="24">
-        <b>VPace</b>
-        <span class="vp-zoom" id="vpZoom">100%</span>
+      <div class="vp-topLeft">
+        <button type="button" class="vp-icon vp-back" id="vpBack" hidden title="返回" aria-label="返回上一页">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+        </button>
+        <div class="vp-brand" id="vpHomeBrand">
+          <img src="logo.svg" alt="" width="24" height="24">
+          <b>VPace</b>
+          <button type="button" class="vp-zoom" id="vpZoom" title="外观与缩放">100%</button>
+        </div>
+        <div class="vp-pageTitle" id="vpPageTitle" hidden>设置</div>
       </div>
       <div class="vp-tools">
-        <button type="button" class="vp-icon" id="vpTheme" title="切换浅色 / 深色外观" aria-label="切换浅色或深色外观">◐</button>
-        <button type="button" class="vp-icon" id="vpToCapsule" title="切换迷你悬浮胶囊" aria-label="切换迷你悬浮胶囊">▭</button>
+        <button type="button" class="vp-icon" id="vpPin" title="窗口置顶" aria-label="窗口置顶" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 2.4l3.8 3.8-1.4 1.4-1.2-.5-2.6 2.6.4 1.9-1.1 1.1-2.2-2.2-2.8 2.8-.7-.7 2.8-2.8-2.2-2.2 1.1-1.1 1.9.4 2.6-2.6-.5-1.2z"/></svg>
+        </button>
+        <button type="button" class="vp-icon" id="vpToCapsule" title="切换迷你胶囊" aria-label="切换迷你胶囊">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.8" y="4.5" width="12.4" height="7" rx="3.5"/><circle cx="5.5" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="vp-icon" id="vpSettings" title="设置" aria-label="打开设置">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5.5" cy="4.5" r="1.6" fill="var(--vp-paper)"/><circle cx="10.5" cy="8" r="1.6" fill="var(--vp-paper)"/><circle cx="6.5" cy="11.5" r="1.6" fill="var(--vp-paper)"/></svg>
+        </button>
       </div>
     </div>
 
-    <div class="vp-card vp-media" id="vpMediaCard" role="button" tabindex="0" title="点击暂停或继续模拟播放">
-      <div class="vp-thumb">
-        <img src="sunset.svg" alt="" width="54" height="38">
-        <span class="vp-playBadge" id="vpPlayBadge">▶</span>
-      </div>
-      <div class="vp-mediaInfo">
-        <div class="vp-title" id="vpTitle">摄影入门 · 日落时分</div>
-        <div class="vp-sub">
-          <span class="vp-dot" id="vpDot"></span>
-          <button type="button" class="vp-source" id="vpSource" title="点击模拟切换播放器">哔哩哔哩 · 播放中 ▾</button>
+    <div class="vp-body" id="vpBody">
+      <!-- Page 1: Home -->
+      <div class="vp-view" data-view="home">
+        <div class="vp-card vp-heroCard">
+          <div class="vp-mediaRow" id="vpPlayerEntry" role="button" tabindex="0" title="播放器与连接">
+            <button type="button" class="vp-thumb" id="vpPlayToggle" title="暂停 / 继续模拟播放" aria-label="暂停或继续模拟播放">
+              <img src="sunset.svg" alt="" width="56" height="40">
+              <span class="vp-playBadge" id="vpPlayBadge">❚❚</span>
+            </button>
+            <div class="vp-mediaInfo">
+              <div class="vp-title" id="vpTitle">摄影入门 · 日落时分</div>
+              <div class="vp-sub">
+                <span class="vp-dot" id="vpDot"></span>
+                <span class="vp-sourceText" id="vpSource">哔哩哔哩 · 播放中</span>
+              </div>
+              <div class="vp-progress" aria-hidden="true"><i id="vpBar"></i></div>
+            </div>
+            <span class="vp-chev" aria-hidden="true">▾</span>
+          </div>
+
+          <div class="vp-speedRow">
+            <button type="button" class="vp-step" id="vpMinus" aria-label="减速">−</button>
+            <div class="vp-rateBox">
+              <div class="vp-readout" id="vpRate" title="单击输入倍速，双击复位，滚轮微调"><span>1.50</span><small>×</small></div>
+              <form class="vp-rateForm" id="vpRateForm" hidden>
+                <input type="text" id="vpRateInput" inputmode="decimal" maxlength="6" aria-label="输入精确倍速">
+                <button type="submit" class="vp-rateOk" aria-label="应用倍速">✓</button>
+              </form>
+            </div>
+            <button type="button" class="vp-step" id="vpPlus" aria-label="加速">+</button>
+          </div>
+
+          <div class="vp-dial" id="vpDial" role="slider" tabindex="0" aria-label="拖动刻度调整倍速" aria-valuemin="0.25" aria-valuemax="8" aria-valuenow="1.5" title="拖动刻度 0.25× – 8×">
+            <div class="vp-dialTicks" id="vpDialTicks" aria-hidden="true"></div>
+            <div class="vp-dialMarker" id="vpDialMarker" aria-hidden="true"></div>
+          </div>
+
+          <div class="vp-presets" id="vpPresets">
+            <button type="button" data-rate="1">1×</button>
+            <button type="button" data-rate="1.25">1.25×</button>
+            <button type="button" data-rate="1.5" aria-pressed="true">1.5×</button>
+            <button type="button" data-rate="1.75">1.75×</button>
+            <button type="button" data-rate="2">2×</button>
+            <button type="button" data-rate="2.5">2.5×</button>
+          </div>
+
+          <div class="vp-stats">
+            <span>预计剩余 <strong id="vpRem">24:00</strong></span>
+            <span>预计节省 <strong class="accent" id="vpSaved">12:00</strong></span>
+          </div>
         </div>
-        <div class="vp-progress" aria-hidden="true"><i id="vpBar"></i></div>
+
+        <div class="vp-card vp-listCard">
+          <div class="vp-row">
+            <span class="vp-rowLabel"><i class="vp-miniIco">❐</i>自动跟随视频</span>
+            <button type="button" class="vp-toggle" data-opt="follow" role="switch" aria-checked="true" aria-label="自动跟随视频"></button>
+          </div>
+          <div class="vp-row">
+            <span class="vp-rowLabel"><i class="vp-miniIco">🔒</i>锁定倍速</span>
+            <button type="button" class="vp-toggle" data-opt="lockSpeed" role="switch" aria-checked="true" aria-label="锁定倍速"></button>
+          </div>
+          <button type="button" class="vp-row vp-navRow" data-go="smart">
+            <span class="vp-rowLabel"><i class="vp-miniIco">✦</i>智能调速</span>
+            <span class="vp-rowRight"><span class="vp-detail" id="vpSmartDetail">连播沿用倍速</span><i class="vp-arrow">›</i></span>
+          </button>
+        </div>
+
+        <div class="vp-footBar">
+          <button type="button" class="vp-footBtn" data-go="stats">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 13V8.5M8 13V3.5M13 13V6"/></svg>
+            学习统计
+          </button>
+          <button type="button" class="vp-footBtn" data-go="keys">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="1.8" y="3.5" width="12.4" height="9" rx="2"/><path d="M4.5 6.8h1M7.5 6.8h1M10.5 6.8h1M5 9.8h6" stroke-linecap="round"/></svg>
+            快捷键
+          </button>
+        </div>
+      </div>
+
+      <!-- Page 2: Connection -->
+      <div class="vp-view" data-view="connection" hidden>
+        <div class="vp-card">
+          <div class="vp-subTitle" id="vpConnTitle">摄影入门 · 日落时分</div>
+          <div class="vp-subAccent" id="vpConnSource">哔哩哔哩 · 播放中</div>
+          <p class="vp-note" id="vpConnNote">已通过原版快捷方式连接本机控制通道（仅 127.0.0.1），支持 0.1× – 16× 无级调速。</p>
+          <div class="vp-btnRow">
+            <button type="button" class="vp-cmd primary" id="vpConnReconnect">重新连接</button>
+            <button type="button" class="vp-cmd" id="vpConnPlayBtn">暂停模拟</button>
+          </div>
+        </div>
+
+        <div class="vp-card vp-listCard" id="vpPlayerList">
+          <button type="button" class="vp-row vp-navRow" data-player="0">
+            <span class="vp-rowLabel">哔哩哔哩客户端</span>
+            <span class="vp-rowRight"><span class="vp-detail">原版图标直连</span><i class="vp-check">✓</i></span>
+          </button>
+          <button type="button" class="vp-row vp-navRow" data-player="1">
+            <span class="vp-rowLabel">浏览器 · Chrome / Edge</span>
+            <span class="vp-rowRight"><span class="vp-detail">扩展自动接管</span><i class="vp-check">✓</i></span>
+          </button>
+          <button type="button" class="vp-row vp-navRow" data-player="2">
+            <span class="vp-rowLabel">PotPlayer</span>
+            <span class="vp-rowRight"><span class="vp-detail">Win32 免配置</span><i class="vp-check">✓</i></span>
+          </button>
+          <button type="button" class="vp-row vp-navRow" data-player="3">
+            <span class="vp-rowLabel">mpv</span>
+            <span class="vp-rowRight"><span class="vp-detail">IPC 管道保音调</span><i class="vp-check">✓</i></span>
+          </button>
+        </div>
+
+        <div class="vp-card vp-listCard">
+          <div class="vp-row">
+            <span class="vp-rowLabel">锁定当前播放器</span>
+            <button type="button" class="vp-toggle" data-opt="lockPlayer" role="switch" aria-checked="false" aria-label="锁定当前播放器"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 3: Smart Pace -->
+      <div class="vp-view" data-view="smart" hidden>
+        <div class="vp-card vp-listCard">
+          <div class="vp-row">
+            <span class="vp-rowLabel">连续播放沿用倍速</span>
+            <button type="button" class="vp-toggle" data-opt="continueSpeed" role="switch" aria-checked="true" aria-label="连续播放沿用倍速"></button>
+          </div>
+          <div class="vp-row">
+            <span class="vp-rowLabel">根据字幕密度调整倍速</span>
+            <button type="button" class="vp-toggle" data-opt="smartPace" role="switch" aria-checked="false" aria-label="根据字幕密度调整倍速"></button>
+          </div>
+          <div class="vp-row">
+            <span class="vp-rowLabel">停顿快进（最高 4×）</span>
+            <button type="button" class="vp-toggle" data-opt="skipPauses" role="switch" aria-checked="false" aria-label="停顿快进"></button>
+          </div>
+        </div>
+
+        <div class="vp-card vp-listCard">
+          <div class="vp-row">
+            <span class="vp-rowLabel">记住网站与播放器倍速</span>
+            <button type="button" class="vp-toggle" data-opt="rememberSpeed" role="switch" aria-checked="false" aria-label="记住网站与播放器倍速"></button>
+          </div>
+        </div>
+
+        <div class="vp-card vp-listCard">
+          <div class="vp-row">
+            <span class="vp-rowLabel">根据标题自动调速</span>
+            <button type="button" class="vp-toggle" data-opt="titleRules" role="switch" aria-checked="true" aria-label="根据标题自动调速"></button>
+          </div>
+          <div class="vp-rules" id="vpRules">
+            <div class="vp-ruleItem" data-rule="0">
+              <button type="button" class="vp-ruleInfo" data-apply-rate="1.5"><b>教程, 课程, Lecture</b><small>1.5×</small></button>
+              <button type="button" class="vp-pillBtn" data-rule-toggle="0">已启用</button>
+            </div>
+            <div class="vp-ruleItem" data-rule="1">
+              <button type="button" class="vp-ruleInfo" data-apply-rate="1"><b>番剧, 动画, MV</b><small>1.0×</small></button>
+              <button type="button" class="vp-pillBtn" data-rule-toggle="1">已启用</button>
+            </div>
+            <div class="vp-ruleItem" data-rule="2">
+              <button type="button" class="vp-ruleInfo" data-apply-rate="2"><b>回放, 复习, 串讲</b><small>2.0×</small></button>
+              <button type="button" class="vp-pillBtn" data-rule-toggle="2">已启用</button>
+            </div>
+          </div>
+        </div>
+        <p class="vp-outerNote">点击任意规则可直接试套倍速；真实客户端支持自定义添加与上下调整优先级。</p>
+      </div>
+
+      <!-- Page 4: Statistics -->
+      <div class="vp-view" data-view="stats" hidden>
+        <div class="vp-card">
+          <div class="vp-secTitle">近 7 天</div>
+          <div class="vp-statBig">
+            <div><small>观看时长</small><b>5h 42m</b></div>
+            <div><small>估计节省</small><b class="accent">2h 18m</b></div>
+          </div>
+          <div class="vp-bars" id="vpBars" role="list" aria-label="近 7 天学习统计柱状图"></div>
+        </div>
+        <div class="vp-card vp-listCard">
+          <div class="vp-row">
+            <span class="vp-rowLabel">记录学习统计</span>
+            <button type="button" class="vp-toggle" data-opt="studyStats" role="switch" aria-checked="true" aria-label="记录学习统计"></button>
+          </div>
+        </div>
+        <p class="vp-outerNote">仅在本机保存最近 30 天汇总时长，不记录视频标题与网址。点击柱状图可查看当日详情。</p>
+      </div>
+
+      <!-- Page 5: Hotkeys -->
+      <div class="vp-view" data-view="keys" hidden>
+        <div class="vp-card">
+          <div class="vp-row vp-rowTop">
+            <span class="vp-rowLabel">全局快捷键</span>
+            <button type="button" class="vp-toggle" data-opt="hotkeys" role="switch" aria-checked="true" aria-label="全局快捷键"></button>
+          </div>
+          <div class="vp-seg" id="vpKeyTabs" role="tablist">
+            <button type="button" role="tab" aria-pressed="true" data-ktab="0">倍速</button>
+            <button type="button" role="tab" aria-pressed="false" data-ktab="1">播放控制</button>
+            <button type="button" role="tab" aria-pressed="false" data-ktab="2">按键行为</button>
+          </div>
+          <div class="vp-keyList" data-kpane="0">
+            <button type="button" class="vp-keyRow" data-simkey="up"><span>加速</span><kbd>Ctrl+Alt+↑</kbd></button>
+            <button type="button" class="vp-keyRow" data-simkey="down"><span>减速</span><kbd>Ctrl+Alt+↓</kbd></button>
+            <button type="button" class="vp-keyRow" data-simkey="fast"><span>快速切换 3×</span><kbd>Ctrl+Alt+→</kbd></button>
+          </div>
+          <div class="vp-keyList" data-kpane="1" hidden>
+            <button type="button" class="vp-keyRow" data-simkey="play"><span>播放 / 暂停</span><kbd>Ctrl+Alt+←</kbd></button>
+            <button type="button" class="vp-keyRow" data-simkey="back"><span>后退 5 秒</span><kbd>Ctrl+Alt+J</kbd></button>
+            <button type="button" class="vp-keyRow" data-simkey="fwd"><span>前进 5 秒</span><kbd>Ctrl+Alt+K</kbd></button>
+            <button type="button" class="vp-keyRow" id="vpSimBoost"><span>按住临时 3×</span><kbd>Ctrl+Alt+Space</kbd></button>
+          </div>
+          <div class="vp-keyList" data-kpane="2" hidden>
+            <div class="vp-keyStatic"><span>跳转秒数</span><b>5 秒</b></div>
+            <div class="vp-keyStatic"><span>临时倍速</span><b>3×</b></div>
+            <div class="vp-row vp-rowCompact">
+              <span class="vp-rowLabel">按住前进或后退连续跳转</span>
+              <button type="button" class="vp-toggle" data-opt="seekRepeat" role="switch" aria-checked="true" aria-label="按住连续跳转"></button>
+            </div>
+          </div>
+        </div>
+        <p class="vp-outerNote">点击上方任意快捷键行可试触效果；长按「按住临时 3×」松手即恢复原倍速。</p>
+      </div>
+
+      <!-- Page 6: Appearance & Scale -->
+      <div class="vp-view" data-view="appearance" hidden>
+        <div class="vp-card">
+          <div class="vp-secTitle">外观</div>
+          <div class="vp-seg" id="vpThemeSeg">
+            <button type="button" data-theme-choice="light" aria-pressed="true">浅色</button>
+            <button type="button" data-theme-choice="dark" aria-pressed="false">深色</button>
+            <button type="button" data-theme-choice="system" aria-pressed="false">跟随系统</button>
+          </div>
+        </div>
+        <div class="vp-card">
+          <div class="vp-secRow"><span class="vp-secTitle">界面缩放</span><b class="accent" id="vpZoomVal">100%</b></div>
+          <div class="vp-grid4" id="vpZoomGrid">
+            <button type="button" data-zoom="75">75%</button>
+            <button type="button" data-zoom="100" aria-pressed="true">100%</button>
+            <button type="button" data-zoom="125">125%</button>
+            <button type="button" data-zoom="150">150%</button>
+          </div>
+          <p class="vp-note">真实客户端支持 50% – 250% 无级缩放，并支持 Ctrl + / − 实时微调。</p>
+        </div>
+        <div class="vp-card">
+          <div class="vp-secRow"><span class="vp-secTitle">倍速步进</span><b class="accent" id="vpStepVal">0.25×</b></div>
+          <div class="vp-seg" id="vpStepSeg">
+            <button type="button" data-step="0.1" aria-pressed="false">0.1×</button>
+            <button type="button" data-step="0.25" aria-pressed="true">0.25×</button>
+            <button type="button" data-step="0.5" aria-pressed="false">0.5×</button>
+          </div>
+          <div class="vp-secRow" style="margin-top:12px"><span class="vp-secTitle">不透明度</span><b id="vpAlphaVal">100%</b></div>
+          <input type="range" class="vp-range" id="vpAlphaRange" min="70" max="100" step="5" value="100" aria-label="窗口不透明度">
+        </div>
+      </div>
+
+      <!-- Page 7: Settings Hub -->
+      <div class="vp-view" data-view="settings" hidden>
+        <div class="vp-card vp-listCard">
+          <button type="button" class="vp-row vp-navRow" data-go="appearance">
+            <span class="vp-rowLabel">外观与缩放</span>
+            <span class="vp-rowRight"><span class="vp-detail" id="vpSetZoom">100%</span><i class="vp-arrow">›</i></span>
+          </button>
+          <button type="button" class="vp-row vp-navRow" data-go="connection">
+            <span class="vp-rowLabel">播放器与连接</span>
+            <span class="vp-rowRight"><span class="vp-detail" id="vpSetPlayer">哔哩哔哩</span><i class="vp-arrow">›</i></span>
+          </button>
+          <button type="button" class="vp-row vp-navRow" data-go="presets">
+            <span class="vp-rowLabel">预设倍速</span>
+            <span class="vp-rowRight"><span class="vp-detail">快切 3×</span><i class="vp-arrow">›</i></span>
+          </button>
+          <button type="button" class="vp-row vp-navRow" data-go="keys">
+            <span class="vp-rowLabel">快捷键</span>
+            <span class="vp-rowRight"><span class="vp-detail">Ctrl+Alt</span><i class="vp-arrow">›</i></span>
+          </button>
+        </div>
+        <div class="vp-card vp-listCard">
+          <div class="vp-row">
+            <span class="vp-rowLabel">自动连接播放器</span>
+            <button type="button" class="vp-toggle" data-opt="autoConnect" role="switch" aria-checked="true" aria-label="自动连接播放器"></button>
+          </div>
+          <div class="vp-row">
+            <span class="vp-rowLabel">关闭时收起到托盘</span>
+            <button type="button" class="vp-toggle" data-opt="trayClose" role="switch" aria-checked="true" aria-label="关闭时收起到托盘"></button>
+          </div>
+          <div class="vp-row">
+            <span class="vp-rowLabel">胶囊自动收起与贴边</span>
+            <button type="button" class="vp-toggle" data-opt="capsuleHide" role="switch" aria-checked="true" aria-label="胶囊自动收起与贴边"></button>
+          </div>
+          <div class="vp-row">
+            <span class="vp-rowLabel">网页内快捷键 [ ] R</span>
+            <button type="button" class="vp-toggle" data-opt="pageKeys" role="switch" aria-checked="true" aria-label="网页内快捷键"></button>
+          </div>
+        </div>
+        <div class="vp-setFoot">
+          <span>VPace · Windows x64</span>
+          <button type="button" class="vp-pillBtn" id="vpSetCapsule">迷你胶囊</button>
+        </div>
+      </div>
+
+      <!-- Page 8: Presets -->
+      <div class="vp-view" data-view="presets" hidden>
+        <div class="vp-card">
+          <button type="button" class="vp-cmd primary" id="vpQuick3" style="width:100%">快速切到 3×</button>
+          <div class="vp-grid3" id="vpAllPresets">
+            <button type="button" data-rate="0.5">0.5×</button>
+            <button type="button" data-rate="0.75">0.75×</button>
+            <button type="button" data-rate="1">1×</button>
+            <button type="button" data-rate="1.25">1.25×</button>
+            <button type="button" data-rate="1.5">1.5×</button>
+            <button type="button" data-rate="1.75">1.75×</button>
+            <button type="button" data-rate="2">2×</button>
+            <button type="button" data-rate="2.5">2.5×</button>
+            <button type="button" data-rate="3">3×</button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="vp-card vp-control">
-      <div class="vp-speedRow">
-        <button type="button" class="vp-step" id="vpMinus" aria-label="减速">−</button>
-        <div class="vp-readout" id="vpRate" title="双击在 1× 与上次倍速间切换"><span>1.50</span><small>×</small></div>
-        <button type="button" class="vp-step" id="vpPlus" aria-label="加速">+</button>
-      </div>
-      <div class="vp-rulerWrap">
-        <input class="vp-slider" id="vpSlider" type="range" min="0.5" max="3" step="0.05" value="1.5" aria-label="拖动调整倍速">
-        <div class="vp-ticks" aria-hidden="true"></div>
-      </div>
-      <div class="vp-presets" id="vpPresets">
-        <button type="button" data-rate="1">1×</button>
-        <button type="button" data-rate="1.25">1.25×</button>
-        <button type="button" data-rate="1.5" aria-pressed="true">1.5×</button>
-        <button type="button" data-rate="1.75">1.75×</button>
-        <button type="button" data-rate="2">2×</button>
-        <button type="button" data-rate="2.5">2.5×</button>
-      </div>
-      <div class="vp-stats">
-        <span>预计剩余 <strong id="vpRem">24:00</strong></span>
-        <span>预计节省 <strong class="accent" id="vpSaved">12:00</strong></span>
-      </div>
-    </div>
-
-    <div class="vp-card vp-switches">
-      <div class="vp-row">
-        <span>自动跟随视频</span>
-        <button type="button" class="vp-toggle" role="switch" aria-checked="true" aria-label="自动跟随视频"></button>
-      </div>
-      <div class="vp-row">
-        <span>锁定倍速</span>
-        <button type="button" class="vp-toggle" role="switch" aria-checked="true" aria-label="锁定倍速"></button>
-      </div>
-    </div>
+    <div class="vp-toast" id="vpToast" hidden role="status" aria-live="polite"></div>
   </div>
 
   <div class="vcapsule" id="vcapsule" data-folded="false">
@@ -110,7 +387,7 @@
     <span class="vc-sep vc-extra" aria-hidden="true"></span>
     <span class="vc-rem vc-extra">剩余 <b id="vcRem">24:00</b></span>
     <button type="button" class="vc-open vc-extra" id="vcExpand" title="返回主面板" aria-label="返回主面板">↗</button>
-    <button type="button" class="vc-fold" id="vcFold" title="体验胶囊折叠 / 展开" aria-label="折叠或展开胶囊">‹</button>
+    <button type="button" class="vc-fold" id="vcFold" title="折叠 / 展开胶囊" aria-label="折叠或展开胶囊">‹</button>
   </div>
 </div>
 </div></section>
