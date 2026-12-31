@@ -30,7 +30,7 @@
 <a class="guideLink" href="#guide">安装教程 <span>↘</span></a>
 </div>
 <div class="meta">
-<span id="version">最新正式版</span> <b>·</b> Windows x64 <b>·</b>
+<span id="version">最新正式版</span> <b>·</b> Windows x64 <span id="altMirror" hidden><b>·</b> <a class="linkBtn download" id="githubDownload" href="https://github.com/SEVEN-XIAOEN/VPace-Releases/releases/latest">GitHub 备用下载</a></span> <b>·</b>
 <button type="button" class="linkBtn" id="openTrust">遇到感叹号/拦安装？看放行步骤</button>
 </div>
 </div>
@@ -598,7 +598,7 @@
 <details><summary>为什么下载或安装时出现感叹号 / “Windows 已保护你的电脑”？</summary><p>VPace 是个人独立开发的免费桌面工具，目前尚未购买每年数千元的商业代码签名证书。Windows SmartScreen 与浏览器会对未签名的新发布 <code>.exe</code> 默认弹出提示。你可以核对官方 GitHub 发行页、本页列出的安装包 SHA-256 摘要，并按「下载放行指引」点击保留与仍要运行；软件内自动更新还会严格校验 Ed25519 签名。</p></details>
 <details><summary>下载页面有多个附件，该选哪个？</summary><p>选择 <code>VPace-Setup-版本号.exe</code>。无需下载 Source code 压缩包、<code>latest.json</code> 或签名文件。</p></details>
 <details><summary>明明正在播放，为什么快捷键不生效？</summary><p>点击主面板顶部的视频卡片查看连接状态。B 站普通启动时可能未带控制通道，点「修复并重连」即可。浏览器用户请在扩展向导中确认扩展已连接；多个视频同时打开时，可在「控制范围」指定目标视频。</p></details>
-<details id="privacy"><summary>隐私政策与数据使用</summary><p>个人偏好、倍速记忆和学习统计保存在本机。浏览器扩展仅在授权页面识别视频，通过本机桥接与 VPace 通信。停顿检测在本机处理，不使用麦克风，不上传任何观看记录或音频。</p><p>本官网托管在 GitHub Pages，检查更新仅向 GitHub 请求版本号与安装包清单，详见 <a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>。</p></details>
+<details id="privacy"><summary>隐私政策与数据使用</summary><p>个人偏好、倍速记忆和学习统计保存在本机。浏览器扩展仅在授权页面识别视频，通过本机桥接与 VPace 通信。停顿检测在本机处理，不使用麦克风，不上传任何观看记录或音频。</p><p>本官网托管在 GitHub Pages，软件更新与安装包分发使用官方 GitHub 与 Gitee 发行仓库，检查更新不附带观看记录或个人配置，详见 <a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>。</p></details>
 <a class="more" href="https://github.com/SEVEN-XIAOEN/VPace-Releases/issues/new">提交问题或建议 ↗</a>
 </section>
 </main>
@@ -630,6 +630,7 @@
       <code id="shaValue">见 GitHub Release 发行页 latest.json</code>
       <div class="verifyLinks">
         <a href="https://github.com/SEVEN-XIAOEN/VPace-Releases/releases" id="releasePageLink" target="_blank" rel="noopener">核对 GitHub 发行页 ↗</a>
+        <a href="https://gitee.com/seven-xiaoen/vpace-releases/releases" id="giteeReleaseLink" target="_blank" rel="noopener" hidden>Gitee 发行页 ↗</a>
         <a href="https://www.virustotal.com/gui/home/search" id="vtLink" target="_blank" rel="noopener">VirusTotal 查验摘要 ↗</a>
       </div>
     </div>

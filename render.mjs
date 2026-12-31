@@ -1,4 +1,4 @@
-import {readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {createPublicKey, verify} from 'node:crypto';
 const read = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
 const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -36,6 +36,20 @@ writeFileSync('docs/stable.bin', Buffer.concat([sig, raw]));
 
 const base = 'https://github.com/SEVEN-XIAOEN/VPace-Releases/releases';
 const directUrl = base + '/download/' + tag + '/' + name;
+const giteeBase = 'https://gitee.com/seven-xiaoen/vpace-releases/releases';
+let cnUrl = '';
+if (existsSync('gitee-latest.json')) {
+  try {
+    const gitee = JSON.parse(read('gitee-latest.json'));
+    const gAssets = Array.isArray(gitee.assets) ? gitee.assets : [];
+    const required = [name, 'latest.json', 'latest.json.sig'];
+    if (gitee.tag_name === tag && !gitee.prerelease &&
+        required.every(f => gAssets.some(a => a && a.name === f))) {
+      cnUrl = giteeBase + '/download/' + tag + '/' + name;
+    }
+  } catch (_) {}
+}
+const primaryUrl = cnUrl || directUrl;
 
 const log = [latest, ...all.filter(r => r.tag_name !== tag)].slice(0, 3).map(r => {
   const title = r.name.replace(/^VPace [\d.]+\s*·\s*/, '');
@@ -44,11 +58,20 @@ const log = [latest, ...all.filter(r => r.tag_name !== tag)].slice(0, 3).map(r =
 }).join('\n');
 
 const path = 'docs/index.html';
+const versionText = tag + ' · ' + (asset.size / 1048576).toFixed(1) + ' MB' + (cnUrl ? ' · 国内直链' : '');
 let html = read(path)
-  .replaceAll('href="' + base + '/latest"', 'href="' + directUrl + '"')
+  .replace('id="githubDownload" href="' + base + '/latest"', 'id="githubDownload" href="' + directUrl + '"')
+  .replaceAll('href="' + base + '/latest"', 'href="' + primaryUrl + '"')
   .replace('href="' + base + '" id="releasePageLink"', 'href="' + base + '/tag/' + tag + '" id="releasePageLink"')
-  .replace('>最新正式版<', '>' + tag + ' · ' + (asset.size / 1048576).toFixed(1) + ' MB<')
+  .replace('>最新正式版<', '>' + versionText + '<')
   .replace(/<div id="releases">.*?<\/div>/s, () => '<div id="releases">' + log + '</div>');
+
+if (cnUrl) {
+  html = html
+    .replace('<span id="altMirror" hidden>', '<span id="altMirror">')
+    .replace('href="' + giteeBase + '" id="giteeReleaseLink" target="_blank" rel="noopener" hidden>',
+      'href="' + giteeBase + '/tag/' + tag + '" id="giteeReleaseLink" target="_blank" rel="noopener">');
+}
 
 if (sha256) {
   html = html
@@ -56,8 +79,8 @@ if (sha256) {
     .replace('href="https://www.virustotal.com/gui/home/search" id="vtLink"', 'href="https://www.virustotal.com/gui/file/' + escape(sha256) + '" id="vtLink"');
 }
 
-if (!html.includes(directUrl) || !html.includes('class="log"')) {
+if (!html.includes(primaryUrl) || !html.includes('class="log"')) {
   throw Error('Missing HTML anchors');
 }
 writeFileSync(path, html);
-console.log('Site prepared for', tag, asset.size, sha256 ? ('sha256=' + sha256.slice(0, 12)) : 'no-sha');
+console.log('Site prepared for', tag, asset.size, cnUrl ? 'mirror=gitee' : 'mirror=github-only', 'sha256=' + sha256.slice(0, 12));
