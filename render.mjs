@@ -1,5 +1,5 @@
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
-import {createPublicKey, verify} from 'node:crypto';
+import {createHash, createPublicKey, verify} from 'node:crypto';
 const read = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
 const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const official = r => !r.draft && !r.prerelease && /^v\d+\.\d+\.\d+$/.test(r.tag_name);
@@ -37,6 +37,36 @@ writeFileSync('docs/stable.bin', Buffer.concat([sig, raw]));
 const base = 'https://github.com/SEVEN-XIAOEN/VPace-Releases/releases';
 const directUrl = base + '/download/' + tag + '/' + name;
 const giteeBase = 'https://gitee.com/seven-xiaoen/vpace-releases/releases';
+// Anonymous GETs, fixed release names and HTTPS-only Gitee redirects.
+// Stream the installer into SHA-256 without executing or retaining it.
+async function matchesMirror(file, size, digest) {
+  let url = new URL(giteeBase + '/download/' + tag + '/' + file);
+  const signal = AbortSignal.timeout(120000);
+  for (let hop = 0; hop <= 4; hop++) {
+    if (url.protocol !== 'https:' || !['gitee.com', 'foruda.gitee.com'].includes(url.host) ||
+        url.username || url.password) return false;
+    const response = await fetch(url, {redirect: 'manual', signal, headers: {'user-agent': 'VPace/website'}});
+    if ([301, 302, 303, 307, 308].includes(response.status) && response.headers.has('location')) {
+      await response.body?.cancel();
+      url = new URL(response.headers.get('location'), url);
+      continue;
+    }
+    if (response.status !== 200 || !response.body) {
+      await response.body?.cancel();
+      return false;
+    }
+    let count = 0;
+    const hash = createHash('sha256');
+    for await (const chunk of response.body) {
+      count += chunk.length;
+      if (count > size) return false;
+      hash.update(chunk);
+    }
+    return count === size && hash.digest('hex') === digest;
+  }
+  return false;
+}
+
 let cnUrl = '';
 if (existsSync('gitee-latest.json')) {
   try {
@@ -45,9 +75,15 @@ if (existsSync('gitee-latest.json')) {
     const required = [name, 'latest.json', 'latest.json.sig'];
     if (gitee.tag_name === tag && !gitee.prerelease &&
         required.every(f => gAssets.some(a => a && a.name === f))) {
-      cnUrl = giteeBase + '/download/' + tag + '/' + name;
+      const same = await Promise.all([['latest.json', raw], ['latest.json.sig', sig]].map(
+        ([file, data]) => matchesMirror(file, data.length, createHash('sha256').update(data).digest('hex'))));
+      if (same.every(Boolean) && await matchesMirror(name, manifest.size, sha256)) {
+        cnUrl = giteeBase + '/download/' + tag + '/' + name;
+      }
     }
-  } catch (_) {}
+  } catch (error) {
+    console.warn('Gitee verification unavailable:', error.name);
+  }
 }
 const primaryUrl = cnUrl || directUrl;
 
