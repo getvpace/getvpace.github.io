@@ -1,4 +1,5 @@
-import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {readFileSync, writeFileSync} from 'node:fs';
+import {createPublicKey, verify} from 'node:crypto';
 const read = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
 const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const official = r => !r.draft && !r.prerelease && /^v\d+\.\d+\.\d+$/.test(r.tag_name);
@@ -12,12 +13,26 @@ if (!official(latest) || !asset || !['latest.json', 'latest.json.sig'].every(f =
   throw Error('Incomplete release');
 }
 
-let sha256 = '';
-if (existsSync('release-manifest.json')) {
-  try {
-    sha256 = String(JSON.parse(read('release-manifest.json')).sha256 || '').trim();
-  } catch (_) {}
+// Publish only the exact signed bytes from the same release as the download.
+const raw = readFileSync('signed/latest.json');
+const sig = readFileSync('signed/latest.json.sig');
+const publicKey = createPublicKey({
+  format: 'der', type: 'spki',
+  key: Buffer.from('302a300506032b6570032100' +
+    'cfc5dea9040281c4e8040b7cd4568e65cb7d3a7063fc4ff79bae906cc842d9b7', 'hex'),
+});
+if (raw.length > 16384 || sig.length !== 64 || !verify(null, raw, publicKey, sig)) {
+  throw Error('Invalid VPace release signature');
 }
+const manifest = JSON.parse(raw.toString('utf8'));
+const sha256 = manifest.sha256;
+if (manifest.product !== 'VPace-win64' || 'v' + manifest.version !== tag ||
+    manifest.size !== asset.size || !/^[a-f0-9]{64}$/.test(sha256) ||
+    asset.digest !== 'sha256:' + sha256) {
+  throw Error('Signed metadata does not match the release installer');
+}
+// Fixed 64-byte signature followed by the unmodified UTF-8 manifest.
+writeFileSync('docs/stable.bin', Buffer.concat([sig, raw]));
 
 const base = 'https://github.com/SEVEN-XIAOEN/VPace-Releases/releases';
 const directUrl = base + '/download/' + tag + '/' + name;
