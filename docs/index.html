@@ -23,15 +23,15 @@
 <div class="intro">
 <div class="eyebrow"><span class="pulse"></span> WINDOWS 视频倍速控制器</div>
 <h1>视频倍速，<br><em>随你掌控。</em></h1>
-<p>网课快一点，难点慢一点。用同一套全局快捷键与迷你胶囊，控制网页和本地视频，写代码记笔记无需切回播放器。</p>
+<p>网课快一点，难点慢一点。用同一套全局快捷键与迷你胶囊，控制网页和本地视频，写代码记笔记无需切窗。</p>
 <div class="actions">
 <a class="btn primary download" href="https://github.com/SEVEN-XIAOEN/VPace-Releases/releases/latest">
 <svg width="19" height="19" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3l7.5-1v7H1zm9-1.2L19 .5V9h-9zM1 10.5h7.5v7L1 16.4zm9 0h9V19l-9-1.3z"/></svg>免费下载 Windows 版</a>
 <a class="guideLink" href="#guide">安装教程 <span>↘</span></a>
 </div>
 <div class="meta">
-<span id="version">最新正式版</span> <b>·</b> Windows x64 <span id="altMirror" hidden><b>·</b> <a class="linkBtn download" id="githubDownload" href="https://github.com/SEVEN-XIAOEN/VPace-Releases/releases/latest">GitHub 备用下载</a></span> <b>·</b>
-<button type="button" class="linkBtn" id="openTrust">遇到感叹号/拦安装？看放行步骤</button>
+<div class="metaRow"><span id="version">最新正式版</span><b>·</b>Windows x64</div>
+<div class="metaRow metaLinks"><span id="altMirror" hidden><a class="linkBtn download" id="githubDownload" href="https://github.com/SEVEN-XIAOEN/VPace-Releases/releases/latest">GitHub 备用下载</a><b>·</b></span><button type="button" class="linkBtn" id="openTrust">遇到感叹号/拦安装？看放行步骤</button></div>
 </div>
 </div>
 
@@ -116,15 +116,15 @@
 
         <div class="vp-card vp-listCard">
           <div class="vp-row">
-            <span class="vp-rowLabel"><i class="vp-miniIco">❐</i>自动跟随视频</span>
+            <span class="vp-rowLabel"><span class="vp-miniIco" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2" y="4.5" width="8.5" height="8.5" rx="2"/><path d="M5.5 4.5V3a1.5 1.5 0 0 1 1.5-1.5h5.5A1.5 1.5 0 0 1 14 3v5.5a1.5 1.5 0 0 1-1.5 1.5h-2"/></svg></span>自动跟随视频</span>
             <button type="button" class="vp-toggle" data-opt="follow" role="switch" aria-checked="true" aria-label="自动跟随视频"></button>
           </div>
           <div class="vp-row">
-            <span class="vp-rowLabel"><i class="vp-miniIco">🔒</i>锁定倍速</span>
+            <span class="vp-rowLabel"><span class="vp-miniIco" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="7.2" width="9.6" height="6.8" rx="2"/><path d="M5.5 7.2V5.3a2.5 2.5 0 0 1 5 0v1.9"/></svg></span>锁定倍速</span>
             <button type="button" class="vp-toggle" data-opt="lockSpeed" role="switch" aria-checked="true" aria-label="锁定倍速"></button>
           </div>
           <button type="button" class="vp-row vp-navRow" data-go="smart">
-            <span class="vp-rowLabel"><i class="vp-miniIco">✦</i>智能调速</span>
+            <span class="vp-rowLabel"><span class="vp-miniIco" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 1.8l1.6 4.2 4.2 1.6-4.2 1.6L8 13.4 6.4 9.2 2.2 7.6l4.2-1.6z"/></svg></span>智能调速</span>
             <span class="vp-rowRight"><span class="vp-detail" id="vpSmartDetail">连播沿用倍速</span><i class="vp-arrow">›</i></span>
           </button>
         </div>
@@ -463,24 +463,33 @@
 </div>
 </div></section>
 
-<div class="strip"><div class="wrap players"><span>支持播放器</span><b>哔哩哔哩客户端</b><b>Chrome</b><b>Edge</b><b>PotPlayer</b><b>mpv</b></div></div>
+<div class="strip"><div class="wrap players">
+  <span class="playersLabel">支持播放器</span>
+  <div class="playerList">
+    <span class="playerItem"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5L9 6m4.5-2.5L11 6"/><rect x="2.5" y="6" width="15" height="10.5" rx="3"/><path d="M7.5 10.5v1.8m5-1.8v1.8"/></svg>哔哩哔哩客户端</span>
+    <span class="playerItem"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="10" r="2.8"/><path d="M10 7.2h6.8M7.5 11.4L4.2 5.7M12.4 11.4l-3.3 5.8"/></svg>Chrome</span>
+    <span class="playerItem"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M4.2 12.6c1.5 1.8 4.4 2.4 7.1 1.6 2.1-.6 3.5-2 3.7-3.6.2-1.8-1.3-3.1-3.3-3.1-2.1 0-3.7 1.3-3.7 3 0 1.2.8 2 1.9 2.2"/></svg>Edge</span>
+    <span class="playerItem"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="3"/><path d="M8.5 7.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg>PotPlayer</span>
+    <span class="playerItem"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M8.5 7.2l4.8 2.8-4.8 2.8z" fill="currentColor" stroke="none"/></svg>mpv</span>
+  </div>
+</div></div>
 
 <section class="wrap block" id="features">
 <div class="tag">01 / 核心亮点</div>
 <h2>不用切窗口，全局掌控每个视频</h2>
 <div class="cards3">
   <article class="fcard">
-    <div class="ficon">⌨</div>
+    <div class="ficon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M6.5 10h1.5M11.25 10h1.5M16 10h1.5M7 14.5h10"/></svg></div>
     <h3>全局快捷键</h3>
     <p>写代码、记笔记时焦点不用离开编辑器。按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>→</kbd> 一键切 3×，<kbd>←</kbd> 暂停，<kbd>J</kbd>/<kbd>K</kbd> 进退 5 秒，按住 <kbd>空格</kbd> 临时加速松手恢复。</p>
   </article>
   <article class="fcard">
-    <div class="ficon">▭</div>
+    <div class="ficon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="7.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><path d="M11.5 12h5.5"/></svg></div>
     <h3>迷你悬浮胶囊</h3>
-    <p>贴边自动收起成极简倍速小药丸，不遮挡视频字幕与代码；鼠标悬停即展开，滚轮微调速度，右键随时关闭或回主面板。</p>
+    <p>贴边自动收起成极简倍速小药丸，不遮挡字幕与代码；悬停展开，滚轮直接微调，双击复位 1×，右键随时关闭或返回主面板。</p>
   </article>
   <article class="fcard">
-    <div class="ficon">⚡</div>
+    <div class="ficon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.8L5.5 13h6l-1 8.2L18.5 11h-6z"/></svg></div>
     <h3>智能调速与学习统计</h3>
     <p>支持按网站/播放器记住倍速、按标题自动套用规则（如教程自动 1.5×、番剧自动 1.0×）、停顿快进，以及近 7 天观看与省时统计。</p>
   </article>
@@ -527,8 +536,8 @@
       <rect x="80" y="152" width="26" height="12" rx="6" fill="#6240ed"/>
       <circle cx="99" cy="158" r="4.5" fill="#fff"/>
       <rect x="130" y="48" width="196" height="28" rx="7" fill="#f5f4fb"/>
-      <rect x="218" y="53" width="102" height="18" rx="5" fill="#ede8ff" stroke="#6240ed" stroke-width="1.2"/>
-      <text x="224" y="65" font-size="8.5" font-weight="700" fill="#4f2fd8" font-family="Microsoft YaHei,sans-serif">加载解压缩的扩展</text>
+      <rect x="208" y="52" width="112" height="20" rx="6" fill="#ede8ff" stroke="#6240ed" stroke-width="1.2"/>
+      <text x="264" y="65" font-size="8.5" font-weight="700" fill="#4f2fd8" text-anchor="middle" font-family="Microsoft YaHei,sans-serif">加载解压缩的扩展</text>
       <rect x="134" y="88" width="188" height="84" rx="10" fill="#fcfbff" stroke="#7a5af8" stroke-width="1.5" stroke-dasharray="5 4"/>
       <text x="150" y="124" font-size="11" font-weight="700" fill="#19172b" font-family="Microsoft YaHei,sans-serif">② 把 BrowserExtension</text>
       <text x="164" y="144" font-size="10.5" fill="#6240ed" font-family="Microsoft YaHei,sans-serif">直接拖到这里松手 ↓</text>
@@ -556,8 +565,8 @@
       <text x="223" y="61" font-size="10" font-weight="700" fill="#4f2fd8" font-family="Microsoft YaHei,sans-serif">① 开发者模式</text>
       <rect x="296" y="51" width="24" height="12" rx="6" fill="#6240ed"/>
       <circle cx="314" cy="57" r="4.5" fill="#fff"/>
-      <rect x="14" y="45" width="124" height="24" rx="6" fill="#f5f4fb" stroke="#c5baf5" stroke-width="1.2"/>
-      <text x="20" y="60" font-size="8.5" font-weight="700" fill="#4f2fd8" font-family="Microsoft YaHei,sans-serif">加载已解压的扩展程序</text>
+      <rect x="14" y="45" width="132" height="24" rx="6" fill="#f5f4fb" stroke="#c5baf5" stroke-width="1.2"/>
+      <text x="80" y="60" font-size="8.5" font-weight="700" fill="#4f2fd8" text-anchor="middle" font-family="Microsoft YaHei,sans-serif">加载已解压的扩展程序</text>
       <rect x="20" y="86" width="300" height="86" rx="10" fill="#fcfbff" stroke="#7a5af8" stroke-width="1.5" stroke-dasharray="5 4"/>
       <text x="80" y="122" font-size="11.5" font-weight="700" fill="#19172b" font-family="Microsoft YaHei,sans-serif">② 把 BrowserExtension 文件夹</text>
       <text x="114" y="144" font-size="11" fill="#6240ed" font-family="Microsoft YaHei,sans-serif">直接拖到这里松手 ↓</text>
@@ -600,6 +609,18 @@
 <details><summary>明明正在播放，为什么快捷键不生效？</summary><p>点击主面板顶部的视频卡片查看连接状态。B 站普通启动时可能未带控制通道，点「修复并重连」即可。浏览器用户请在扩展向导中确认扩展已连接；多个视频同时打开时，可在「控制范围」指定目标视频。</p></details>
 <details id="privacy"><summary>隐私政策与数据使用</summary><p>个人偏好、倍速记忆和学习统计保存在本机。浏览器扩展仅在授权页面识别视频，通过本机桥接与 VPace 通信。停顿检测在本机处理，不使用麦克风，不上传任何观看记录或音频。</p><p>本官网托管在 GitHub Pages，软件更新与安装包分发使用官方 GitHub 与 Gitee 发行仓库，检查更新不附带观看记录或个人配置，详见 <a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>。</p></details>
 <a class="more" href="https://github.com/SEVEN-XIAOEN/VPace-Releases/issues/new">提交问题或建议 ↗</a>
+</section>
+
+<section class="wrap ctaWrap">
+  <div class="ctaCard">
+    <div>
+      <h2>让每个视频，按你的节奏播放。</h2>
+      <p>免费无广告 · 纯本地运行 · 不上传观看记录，支持国内直链高速下载。</p>
+    </div>
+    <a class="btn primary download" href="https://github.com/SEVEN-XIAOEN/VPace-Releases/releases/latest">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3l7.5-1v7H1zm9-1.2L19 .5V9h-9zM1 10.5h7.5v7L1 16.4zm9 0h9V19l-9-1.3z"/></svg>免费下载 Windows 版
+    </a>
+  </div>
 </section>
 </main>
 
